@@ -24,5 +24,8 @@ export async function sendEmailJs(form: EmailJsForm, templateParams: EmailTempla
     }),
   });
 
-  if (!response.ok) throw new Error("EmailJS could not send the message.");
+  if (!response.ok) {
+    const detail = (await response.text().catch(() => "")).trim().slice(0, 300);
+    throw new Error(`EmailJS returned ${response.status}${detail ? `: ${detail}` : "."}`);
+  }
 }

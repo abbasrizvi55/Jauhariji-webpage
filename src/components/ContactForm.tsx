@@ -53,8 +53,9 @@ export function ContactForm() {
       setStatusKind("success");
       form.reset();
       startedAt.current = Date.now();
-    } catch {
-      setStatus(`We couldn't send your message. Please call ${site.mainPhones.join(" or ")}.`);
+    } catch (error) {
+      const reason = error instanceof Error ? error.message : "Unknown email service error";
+      setStatus(`We couldn't send your message (${reason}). Please call ${site.mainPhones.join(" or ")}.`);
       setStatusKind("error");
     } finally {
       setLoading(false);
