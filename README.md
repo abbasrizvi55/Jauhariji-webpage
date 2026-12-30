@@ -21,7 +21,7 @@ Next.js website for Jauhari Ji Tilkut Bhandar Private Limited in Gaya Ji, Bihar.
 
 ## EmailJS setup
 
-Both enquiry forms send directly from the browser through EmailJS. Add these values to `.env.local` for local development and to the Netlify site's environment variables for deployment:
+Both enquiry forms send directly from the browser through EmailJS. The deployment values are configured in `netlify.toml`; copy `.env.example` to `.env.local` and add the same values for local development:
 
 ```text
 NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_id_from_emailjs
