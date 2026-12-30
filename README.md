@@ -31,9 +31,9 @@ NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID=template_id_for_contact_messages
 NEXT_PUBLIC_SITE_URL=https://your-site.netlify.app
 ```
 
-The order template receives `form_type`, `from_name`, `from_email`, `reply_to`, `phone`, `city`, `inquiry_type`, `products`, `quantity`, `needed_by`, and `message`. The contact template receives `form_type`, `from_name`, `from_email`, `reply_to`, `phone`, and `message`.
+Both templates receive `to_email`, `form_type`, `from_name`, `from_email`, `reply_to`, `phone`, `city`, `inquiry_type`, `products`, `quantity`, `needed_by`, and `message`. For contact messages, the order-only fields are empty.
 
-Set the shop inbox as the recipient in each EmailJS template. Use `{{reply_to}}` as the Reply-To address so replies go to the customer when they provided an email. Use `{{from_name}}` in the subject or body. Add the deployed Netlify domain to EmailJS's allowed origins. The EmailJS public key is meant for browser use; do not put an EmailJS private key in this project.
+Set `{{to_email}}` as the recipient in the EmailJS template. It is set to the shop inbox, `Jauhariji1008@gmail.com`. Use `{{reply_to}}` as the Reply-To address so replies go to the customer when they provided an email. Use `{{from_name}}` in the subject or body. Add the deployed Netlify domain to EmailJS's allowed origins. The EmailJS public key is meant for browser use; do not put an EmailJS private key in this project.
 
 After adding or changing Netlify environment variables, trigger a new deploy. If EmailJS is not configured or returns an error, the forms show a failure message and the shop phone numbers.
 

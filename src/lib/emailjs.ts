@@ -1,5 +1,6 @@
 type EmailTemplateParams = Record<string, string>;
 type EmailJsForm = "contact" | "order";
+const SHOP_EMAIL = "Jauhariji1008@gmail.com";
 
 export async function sendEmailJs(form: EmailJsForm, templateParams: EmailTemplateParams) {
   const serviceId = process.env.NEXT_PUBLIC_EMAILJS_SERVICE_ID;
@@ -15,7 +16,12 @@ export async function sendEmailJs(form: EmailJsForm, templateParams: EmailTempla
   const response = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ service_id: serviceId, template_id: templateId, user_id: publicKey, template_params: templateParams }),
+    body: JSON.stringify({
+      service_id: serviceId,
+      template_id: templateId,
+      user_id: publicKey,
+      template_params: { to_email: SHOP_EMAIL, ...templateParams },
+    }),
   });
 
   if (!response.ok) throw new Error("EmailJS could not send the message.");
