@@ -6,53 +6,41 @@ Next.js website for Jauhari Ji Tilkut Bhandar Private Limited in Gaya Ji, Bihar.
 
 1. Use Node.js 20 or newer.
 2. Run `npm ci`.
-3. Copy `.env.example` to `.env.local` and set the Gmail SMTP credentials before testing email delivery.
+3. Copy `.env.example` to `.env.local` and add the EmailJS IDs and public key.
 4. Run `npm run dev` and open `http://localhost:3000`.
 
 ## Pages
 
 - `/` — Home, owner video, owner achievement slideshow, and featured mithais.
-- `/about` — The owner's story in Hindi and English, achievement slideshow, and Gaya heritage notes.
+- `/about` — The owner's story and Gaya heritage notes.
 - `/products` — Product list and category filters.
 - `/branches` — Shop branch details and directions.
-- `/contact` — Order/contact form and FAQ.
+- `/contact` — Order enquiry, contact form, and FAQ.
 - `/credits`, `/privacy`, and `/terms` — Image credits and site policies.
 - `/orders`, `/gallery`, and `/faq` redirect to the current site pages.
 
-## Email configuration
+## EmailJS setup
 
-The order and contact forms use the Next.js Node.js route handlers at `/api/order` and `/api/contact`. They send through Gmail SMTP to the shop. Set these variables in `.env.local` for local development and in 1's environment variable settings for deployment:
-
-```text
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=465
-SMTP_USER=the-sending-gmail-account
-SMTP_PASS=the-google-app-password
-NEXT_PUBLIC_SITE_URL=https://your-1-site.1.app
-```
-
-Create a Google App Password for `SMTP_PASS`; do not use a normal Gmail password. Never put `.env.local` or SMTP credentials in the deployment ZIP. The shop inbox is configured in the server code and is not a deploy variable. If SMTP is not configured, forms return a delivery error with the shop phone numbers.
-
-The rate limit uses per-process memory, so it is best-effort across serverless instances. Keep the existing validation, honeypot, and timing checks enabled.
-
-## Video
-
-The Home video is served as an H.264/AAC MP4 sized for web delivery. The original full-quality file is kept locally in `source-media/` and is not included in the 1 package. The compressed public copy is under 10 MB to avoid 1's warning about large individual assets.
-
-## 1 deployment
-
-This is a Next.js App Router site with server route handlers. Deploy the project source ZIP while signed in to 1 so 1 can detect Next.js and run its framework adapter. Do not upload only `public/` or set a static publish directory. 1's adapter provides the runtime for the forms and `next/image`.
-
-After creating the site, add `SMTP_HOST`, `SMTP_PORT`, `SMTP_USER`, `SMTP_PASS`, and `NEXT_PUBLIC_SITE_URL` in the site's environment variable settings, then redeploy. Real email delivery requires valid SMTP credentials.
-
-Run the checks before deployment:
+Both enquiry forms send directly from the browser through EmailJS. Add these values to `.env.local` for local development and to the Netlify site's environment variables for deployment:
 
 ```text
-npm run lint
-npm run typecheck
-npm run build
+NEXT_PUBLIC_EMAILJS_SERVICE_ID=service_id_from_emailjs
+NEXT_PUBLIC_EMAILJS_PUBLIC_KEY=public_key_from_emailjs
+NEXT_PUBLIC_EMAILJS_ORDER_TEMPLATE_ID=template_id_for_order_enquiries
+NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID=template_id_for_contact_messages
+NEXT_PUBLIC_SITE_URL=https://your-site.netlify.app
 ```
 
-## Content and image credits
+The order template receives `form_type`, `from_name`, `from_email`, `reply_to`, `phone`, `city`, `inquiry_type`, `products`, `quantity`, `needed_by`, and `message`. The contact template receives `form_type`, `from_name`, `from_email`, `reply_to`, `phone`, and `message`.
 
-Business content and owner-written story text are under `src/content/`. Third-party photography is recorded in `src/content/image-credits.ts` and shown on `/credits`. Product images are labeled as representative where appropriate. The owner achievement photos are supplied in `public/img1.jpeg` through `public/img6.jpeg`.
+Set the shop inbox as the recipient in each EmailJS template. Use `{{reply_to}}` as the Reply-To address so replies go to the customer when they provided an email. Use `{{from_name}}` in the subject or body. Add the deployed Netlify domain to EmailJS's allowed origins. The EmailJS public key is meant for browser use; do not put an EmailJS private key in this project.
+
+After adding or changing Netlify environment variables, trigger a new deploy. If EmailJS is not configured or returns an error, the forms show a failure message and the shop phone numbers.
+
+## Netlify deployment
+
+Netlify should detect this as a Next.js project and run `npm run build` using the included `netlify.toml`. Do not set a static publish directory; the site uses Next.js route handlers and image optimization.
+
+## Video and image credits
+
+The Home video is served as an H.264/AAC MP4 sized for web delivery. Third-party photography is recorded in `src/content/image-credits.ts` and shown on `/credits`. The owner achievement photos are supplied in `public/img1.jpeg` through `public/img6.jpeg`.

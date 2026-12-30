@@ -2,6 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { site } from "@/content/site";
+import { sendEmailJs } from "@/lib/emailjs";
+import { contactSchema, isSubmittedTooQuickly } from "@/lib/validation";
 
 type FieldErrors = Record<string, string[]>;
 type StatusKind = "success" | "error" | "";
@@ -24,21 +26,35 @@ export function ContactForm() {
     const form = event.currentTarget;
     const data = Object.fromEntries(new FormData(form).entries());
     data.startedAt = String(startedAt.current || Date.now());
+    const parsed = contactSchema.safeParse(data);
+    if (!parsed.success) {
+      setErrors(parsed.error.flatten().fieldErrors as FieldErrors);
+      setStatus("Please check the highlighted fields and try again.");
+      setStatusKind("error");
+      setLoading(false);
+      return;
+    }
+    if (parsed.data.website || isSubmittedTooQuickly(parsed.data.startedAt)) {
+      setStatus("Please take a moment and try again.");
+      setStatusKind("error");
+      setLoading(false);
+      return;
+    }
     try {
-      const response = await fetch("/api/contact", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const body = await response.json().catch(() => ({}));
-      if (response.ok) {
-        setStatus("Message received — we will get back to you shortly.");
-        setStatusKind("success");
-        form.reset();
-        startedAt.current = Date.now();
-      } else {
-        setStatus(body.error || `Please call ${site.mainPhones.join(" or ")}.`);
-        setStatusKind("error");
-        setErrors(body.fields || {});
-      }
+      await sendEmailJs("contact", {
+        form_type: "Website contact message",
+        from_name: parsed.data.name,
+        from_email: parsed.data.email || "Not provided",
+        reply_to: parsed.data.email || "",
+        phone: parsed.data.phone,
+        message: parsed.data.message,
+      });
+      setStatus("Message sent. We will get back to you shortly.");
+      setStatusKind("success");
+      form.reset();
+      startedAt.current = Date.now();
     } catch {
-      setStatus(`We couldn't send your enquiry. Please call ${site.mainPhones.join(" or ")}.`);
+      setStatus(`We couldn't send your message. Please call ${site.mainPhones.join(" or ")}.`);
       setStatusKind("error");
     } finally {
       setLoading(false);

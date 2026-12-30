@@ -4,6 +4,8 @@ import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { products } from "@/content/products";
 import { site } from "@/content/site";
+import { sendEmailJs } from "@/lib/emailjs";
+import { isSubmittedTooQuickly, orderSchema } from "@/lib/validation";
 
 type FieldErrors = Record<string, string[]>;
 type StatusKind = "success" | "error" | "";
@@ -30,19 +32,38 @@ export function OrderForm() {
     const data = Object.fromEntries(formData.entries());
     data.products = formData.getAll("products").join(", ");
     data.startedAt = String(startedAt.current || Date.now());
+    const parsed = orderSchema.safeParse(data);
+    if (!parsed.success) {
+      setErrors(parsed.error.flatten().fieldErrors as FieldErrors);
+      setStatus("Please check the highlighted fields and try again.");
+      setStatusKind("error");
+      setLoading(false);
+      return;
+    }
+    if (parsed.data.website || isSubmittedTooQuickly(parsed.data.startedAt)) {
+      setStatus("Please take a moment and try again.");
+      setStatusKind("error");
+      setLoading(false);
+      return;
+    }
     try {
-      const response = await fetch("/api/order", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(data) });
-      const body = await response.json().catch(() => ({}));
-      if (response.ok) {
-        setStatus("Thank you — your enquiry was sent to the shop. We will call you shortly.");
-        setStatusKind("success");
-        form.reset();
-        startedAt.current = Date.now();
-      } else {
-        setStatus(body.error || `Please call ${site.mainPhones.join(" or ")}.`);
-        setStatusKind("error");
-        setErrors(body.fields || {});
-      }
+      await sendEmailJs("order", {
+        form_type: "Website order enquiry",
+        from_name: parsed.data.name,
+        from_email: parsed.data.email || "Not provided",
+        reply_to: parsed.data.email || "",
+        phone: parsed.data.phone,
+        city: parsed.data.city || "Not provided",
+        inquiry_type: parsed.data.inquiryType,
+        products: parsed.data.products || "None selected",
+        quantity: parsed.data.quantity || "Not provided",
+        needed_by: parsed.data.neededBy || "Not provided",
+        message: parsed.data.message,
+      });
+      setStatus("Thank you. Your enquiry was sent to the shop, and the team will contact you shortly.");
+      setStatusKind("success");
+      form.reset();
+      startedAt.current = Date.now();
     } catch {
       setStatus(`We couldn't send your enquiry. Please call ${site.mainPhones.join(" or ")}.`);
       setStatusKind("error");

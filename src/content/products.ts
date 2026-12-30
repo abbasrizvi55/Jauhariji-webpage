@@ -3,7 +3,7 @@ export type Product = { id: string; name: string; category: ProductCategory; des
 
 export const products: Product[] = [
   { id: "gurh-ka-tilkut", name: "Gurh Ka Tilkut", category: "Tilkut", description: "A winter favourite of sesame and jaggery with a rich, earthy caramel crunch.", image: "/images/licensed/gurh-tilkut-sharp.jpg", imageKind: "photo", featured: true },
-  { id: "nariyal-tilkut", name: "Nariyal Tilkut", category: "Tilkut", description: "Coconut-infused sesame tilkut with nutty sweetness and a delicate texture.", image: "/images/illustrations/nariyal-tilkut.svg", imageKind: "illustration", featured: true },
+  { id: "nariyal-tilkut", name: "Nariyal Tilkut", category: "Tilkut", description: "Coconut-infused sesame tilkut with nutty sweetness and a delicate texture.", image: "/images/products/nariyal.webp", imageKind: "photo", featured: true },
   { id: "cheeni-ka-tilkut", name: "Cheeni Ka Tilkut", category: "Tilkut", description: "Crisp, layered sesame and refined sugar tilkut in authentic Gaya Ji style.", image: "/images/illustrations/cheeni-tilkut.png", imageKind: "photo", featured: true },
   { id: "anarse", name: "Anarse", category: "Regional Specialties", hindiName: "Shuddh Uttam Khoya Se Bane Swadisht Anarse", description: "A crisp, golden rice-and-sesame delicacy stuffed with pure khoya.", image: "/images/licensed/anarse.png", imageKind: "photo", featured: true },
   { id: "laye-lai", name: "Laye (Lai)", category: "Regional Specialties", description: "A traditional Gaya Ji sweet of puffed grains, khoya and caramelised sugar or jaggery.", image: "/images/licensed/lai-murmura.jpg", imageKind: "photo" },
