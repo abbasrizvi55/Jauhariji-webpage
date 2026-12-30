@@ -1,0 +1,8 @@
+"use client";
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { HeritageMotif } from "@/components/HeritageMotif";
+
+const links = [["Our Story", "/about"], ["Mithais", "/products"], ["Branches", "/branches"], ["Order & Contact", "/contact"]];
+export function Header() { const [open, setOpen] = useState(false); const left = links.slice(0, 2); const right = links.slice(2); return <header className="site-header"><div className="container header-inner px-5"><nav className="header-nav header-nav-left">{left.map(([label, href]) => <Link key={href} className="nav-link" href={href}>{label}</Link>)}</nav><Link href="/" className="brand brand-center" onClick={() => setOpen(false)}><Image src="/logo.svg" alt="Jauhari Ji Tilkut Bhandar" width={400} height={130} className="h-14 w-auto" priority /></Link><nav className="header-nav header-nav-right">{right.map(([label, href]) => <Link key={href} className="nav-link" href={href}>{label}</Link>)}<Link className="button button-primary text-xs" href="/contact#enquiry">Bulk gifting</Link></nav><button className="menu-button md:hidden" aria-label={open ? "Close menu" : "Open menu"} aria-expanded={open} onClick={() => setOpen(!open)}>{open ? "×" : "☰"}</button></div>{open && <nav className="mobile-nav md:hidden"><div className="mobile-nav-cap"><HeritageMotif kind="bell" /></div>{links.map(([label, href]) => <Link key={href} className="mobile-nav-link" href={href} onClick={() => setOpen(false)}>{label}</Link>)}<Link className="button button-primary mt-4 w-full" href="/contact#enquiry" onClick={() => setOpen(false)}>Bulk gifting</Link></nav>}</header>; }

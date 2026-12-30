@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 280" width="600" height="280">
+  <defs>
+    
+    <path id="leftArc" d="M 55,105 Q 115,40 225,36" fill="none" />
+    <path id="rightArc" d="M 375,36 Q 485,40 545,105" fill="none" />
+    
+    
+    <filter id="textShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1.5" dy="2" stdDeviation="0.5" flood-color="#8b1e24" flood-opacity="0.9" />
+    </filter>
+    <filter id="yellowShadow" x="-10%" y="-10%" width="120%" height="120%">
+      <feDropShadow dx="1" dy="1" stdDeviation="0.5" flood-color="#7a2614" flood-opacity="0.95" />
+    </filter>
+  </defs>
+
+  
+  <text font-family="&#39;Noto Sans Devanagari&#39;, &#39;Mangal&#39;, sans-serif" font-size="22" font-weight="800" fill="#ffdf33" filter="url(#yellowShadow)">
+    <textPath href="#leftArc" startOffset="50%" text-anchor="middle">
+      शुद्धता का स्वाद
+    </textPath>
+  </text>
+
+  
+  <text font-family="&#39;Noto Sans Devanagari&#39;, &#39;Mangal&#39;, sans-serif" font-size="22" font-weight="800" fill="#ffdf33" filter="url(#yellowShadow)">
+    <textPath href="#rightArc" startOffset="50%" text-anchor="middle">
+      परम्परा की मिठास
+    </textPath>
+  </text>
+
+  
+  <ellipse cx="300" cy="135" rx="215" ry="72" fill="#232c82" stroke="#c04d3e" stroke-width="4" />
+
+  
+  <g transform="translate(300, 62)">
+    <ellipse cx="0" cy="0" rx="34" ry="18" fill="#e62b77" stroke="#ffffff" stroke-width="1.5" stroke-dasharray="4,2" />
+    <text x="0" y="7" text-anchor="middle" font-family="&#39;Noto Sans Devanagari&#39;, &#39;Mangal&#39;, sans-serif" font-size="20" font-weight="700" fill="#ffffff">परी</text>
+  </g>
+
+  
+  <text x="300" y="160" text-anchor="middle" font-family="&#39;Noto Sans Devanagari&#39;, &#39;Mangal&#39;, sans-serif" font-size="76" font-weight="900" fill="#ffffff" stroke="#b33945" stroke-width="1.5" filter="url(#textShadow)">
+    जौहरी जी
+  </text>
+
+  
+  <g transform="translate(532, 128)">
+    <circle cx="0" cy="0" r="14" fill="#ffffff" stroke="#222222" stroke-width="1.5" />
+    <text x="0" y="5" text-anchor="middle" font-family="Arial, sans-serif" font-size="13" font-weight="700" fill="#222222">TM</text>
+  </g>
+
+  
+  <rect x="115" y="196" width="370" height="54" fill="#1e6b38" stroke="#d96b38" stroke-width="3.5" rx="2" />
+
+  
+  <text x="300" y="236" text-anchor="middle" font-family="&#39;Noto Sans Devanagari&#39;, &#39;Mangal&#39;, sans-serif" font-size="38" font-weight="800" fill="#ffffff" stroke="#8c1f28" stroke-width="1" letter-spacing="1">
+    तिलकुट भण्डार
+  </text>
+</svg>

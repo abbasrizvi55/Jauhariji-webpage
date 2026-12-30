@@ -1,0 +1,3 @@
+import { HeritageMotif } from "@/components/HeritageMotif";
+
+export function SectionTitle({ eyebrow, title, intro, center = false }: { eyebrow: string; title: string; intro?: string; center?: boolean }) { return <div className={center ? "section-heading mx-auto max-w-2xl text-center" : "section-heading max-w-2xl"}><div className="eyebrow">{eyebrow}</div><h2 className="display mt-3 text-4xl font-bold leading-tight md:text-5xl">{title}</h2><div className={`heritage-divider ${center ? "is-centered" : ""}`}><span /><HeritageMotif /><span /></div>{intro && <p className="mt-4 leading-7 text-ink/70">{intro}</p>}</div> }
