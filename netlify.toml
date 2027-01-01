@@ -1,5 +1,6 @@
 [build]
 command = "npm run build"
+publish = ".next"
 
 [build.environment]
 NODE_VERSION = "20"
@@ -8,3 +9,6 @@ NEXT_PUBLIC_EMAILJS_PUBLIC_KEY = "TLbFZpAj6NywjLce7"
 NEXT_PUBLIC_EMAILJS_ORDER_TEMPLATE_ID = "template_zwrb8gd"
 NEXT_PUBLIC_EMAILJS_CONTACT_TEMPLATE_ID = "template_zwrb8gd"
 NEXT_PUBLIC_SITE_URL = "https://www.jauhariji.com"
+
+[[plugins]]
+package = "@netlify/plugin-nextjs"
